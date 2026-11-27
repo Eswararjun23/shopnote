@@ -1,115 +1,50 @@
-# ShopNote – Voice-First Digital Khata
+# ShopNote 📒🎙️
 
-## 1. Project Overview
+Voice-first digital khata for small shopkeepers in India. Say *"Ramesh bought groceries worth 500 rupees on credit"* and ShopNote records it, tracks balances and answers questions like *"Who has pending payments?"*.
 
-ShopNote is a simple, voice-first digital ledger designed for small shopkeepers in India. It helps shopkeepers maintain daily sales, customer credit records, payments, and expenses without depending on traditional paper notebooks.
+Languages: **English, Hindi (हिन्दी), Telugu (తెలుగు)**.
 
-The application supports English, Hindi, and Telugu, making it easier for users to record transactions in their preferred language.
-
-## 2. Problem Statement
-
-Many small shopkeepers maintain customer credit, daily sales, and expenses in handwritten notebooks. This can lead to calculation errors, forgotten payments, difficulty tracking outstanding balances, and time-consuming record management.
-
-## 3. Our Solution
-
-ShopNote provides a simple digital khata where shopkeepers can record transactions using voice or text. It automatically processes supported transaction commands, updates the ledger, and displays useful financial summaries.
-
-## 4. Key Features
-
-- Voice-based transaction entry
-- Manual text entry
-- English, Hindi, and Telugu language support
-- Customer credit and payment tracking
-- Daily sales and expense recording
-- Pending balance and transaction summaries
-- Recent transaction history
-- Undo functionality
-- Demo data for testing
-- Responsive user interface
-- Local browser storage
-
-## 5. Technologies Used
-
-- HTML
-- CSS
-- JavaScript
-- Node.js
-- Docker
-- Browser Speech Recognition
-- Browser Speech Synthesis
-- LocalStorage
-
-## 6. How to Run the Project
-
-### Using Docker
-
-Make sure Docker Desktop is installed and running.
-
-Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-Open the project folder:
-
-```bash
-cd ShopNote
-```
-
-Build and start the application:
+## Run it (one command)
 
 ```bash
 docker compose up --build
 ```
 
-Open the application in your browser:
+Open **http://localhost:3000**. No API keys, database or `.env` file needed.
 
-```text
-http://localhost:3000
+Without Docker (Node 18+): `node server.js`
+
+## How it works
+
+Everything runs in the browser; the server only hands out the page.
+
+- **Voice in:** the browser's built-in speech recognition (free, no key). Use Chrome or Edge on `localhost` or `https`. Chrome needs internet for voice. A typing box and tap-to-say examples always work.
+- **Understanding:** a rule-based parser (`public/parser.js`) for English, Hindi and Telugu. No AI service is used.
+- **Storage:** the browser's own storage (localStorage) on the shopkeeper's device, so entries stay after refresh.
+- **Voice out:** the browser reads replies aloud (can be switched off).
+
+## Things to say
+
+| Say | What happens |
+|---|---|
+| Ramesh bought groceries worth 500 rupees on credit | Credit entry, balance +500 |
+| Ramesh paid 200 rupees | Payment, balance −200 |
+| Sold rice for 150 cash | Cash sale |
+| I spent 300 on electricity | Expense |
+| What are today's total sales? | Sales total |
+| Who has pending payments? | List of pending balances |
+| How much did I spend today? | Expense total |
+| How much does Ramesh owe? | One customer's balance |
+
+## Tests
+
+`npm test` runs 25 tests (parser in English, Hindi, Telugu, plus the ledger and server).
+
+## Layout
+
 ```
-
-### Without Docker
-
-Install Node.js 18 or later.
-
-Run:
-
-```bash
-npm install
-npm start
+server.js          tiny static server
+public/index.html  the web app (voice, screen, storage)
+public/parser.js   multilingual sentence parser
+public/core.js     ledger logic and replies (en / hi / te)
 ```
-
-Then visit:
-
-```text
-http://localhost:3000
-```
-
-## 7. Testing
-
-Run the project's automated tests using:
-
-```bash
-npm test
-```
-
-## 8. Data and Privacy
-
-ShopNote stores transaction data locally in the browser using LocalStorage.
-
-No database or API key is required to start the application.
-
-Data is currently stored in the user's browser and is not automatically synchronized across devices.
-
-## 9. Limitations
-
-- Voice recognition depends on browser support.
-- Voice recognition may require an internet connection in some browsers.
-- Transaction data is stored locally in the browser.
-- The current prototype does not provide cloud synchronization or multi-user access.
-
-## 10. Future Improvements
-
-- Cloud-based data synchronization
-- Secure user authentication
